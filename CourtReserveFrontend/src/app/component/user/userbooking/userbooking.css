@@ -1,0 +1,558 @@
+/* Booking Component Styles */
+
+.booking-page {
+  min-height: 100vh;
+  background: var(--light-gray);
+  padding: var(--space-8) 0;
+}
+
+.booking-container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 var(--space-6);
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--space-8);
+}
+
+/* Court Information Card */
+.court-info-card {
+  background: var(--white);
+  border-radius: var(--radius-xl);
+  box-shadow: var(--shadow-lg);
+  overflow: hidden;
+  height: fit-content;
+}
+
+.court-image-container {
+  position: relative;
+  height: 250px;
+  overflow: hidden;
+}
+
+.court-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform var(--transition-normal);
+}
+
+.court-info-card:hover .court-img {
+  transform: scale(1.05);
+}
+
+.court-status {
+  position: absolute;
+  top: var(--space-4);
+  right: var(--space-4);
+}
+
+.status-badge {
+  padding: var(--space-2) var(--space-4);
+  border-radius: var(--radius-full);
+  font-size: var(--text-xs);
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.status-badge.available {
+  background: var(--success-light);
+  color: var(--success);
+}
+
+.court-details {
+  padding: var(--space-6);
+}
+
+.court-name {
+  font-size: var(--text-3xl);
+  font-weight: 700;
+  color: var(--gray-800);
+  margin: 0 0 var(--space-2) 0;
+}
+
+.court-type {
+  font-size: var(--text-lg);
+  color: var(--gray-600);
+  margin: 0 0 var(--space-6) 0;
+  text-transform: capitalize;
+}
+
+.court-features {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: var(--space-4);
+  margin-bottom: var(--space-6);
+}
+
+.feature-item {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  padding: var(--space-3);
+  background: var(--gray-50);
+  border-radius: var(--radius-lg);
+  font-size: var(--text-sm);
+  font-weight: 500;
+  color: var(--gray-700);
+}
+
+.feature-icon {
+  font-size: var(--text-lg);
+}
+
+.pricing-info {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: var(--space-6);
+  background: var(--primary-gradient);
+  border-radius: var(--radius-lg);
+  color: var(--white);
+  text-align: center;
+}
+
+.price {
+  font-size: var(--text-4xl);
+  font-weight: 700;
+  margin-bottom: var(--space-2);
+}
+
+.price-note {
+  font-size: var(--text-sm);
+  opacity: 0.9;
+}
+
+/* Booking Form Card */
+.booking-form-card {
+  background: var(--white);
+  border-radius: var(--radius-xl);
+  box-shadow: var(--shadow-lg);
+  overflow: hidden;
+}
+
+.card-header {
+  padding: var(--space-6);
+  background: var(--gray-50);
+  border-bottom: 1px solid var(--gray-200);
+}
+
+.card-header h2 {
+  font-size: var(--text-2xl);
+  font-weight: 600;
+  color: var(--gray-800);
+  margin: 0 0 var(--space-2) 0;
+}
+
+.card-header p {
+  color: var(--gray-600);
+  margin: 0;
+}
+
+.card-body {
+  padding: var(--space-6);
+}
+
+.form-section {
+  margin-bottom: var(--space-8);
+}
+
+.section-title {
+  font-size: var(--text-lg);
+  font-weight: 600;
+  color: var(--gray-800);
+  margin: 0 0 var(--space-4) 0;
+}
+
+.date-picker-container {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+
+.date-input {
+  width: 100%;
+  padding: var(--space-4);
+  border: 2px solid var(--gray-200);
+  border-radius: var(--radius-lg);
+  font-size: var(--text-base);
+  transition: all var(--transition-fast);
+  background: var(--white);
+}
+
+.date-input:focus {
+  outline: none;
+  border-color: var(--primary-color);
+  box-shadow: 0 0 0 3px rgb(102 126 234 / 0.1);
+}
+
+.selected-date {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  padding: var(--space-3) var(--space-4);
+  background: var(--primary-gradient);
+  color: var(--white);
+  border-radius: var(--radius-lg);
+  font-weight: 500;
+  font-size: var(--text-sm);
+}
+
+/* Time Slots */
+.time-slots {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+  gap: var(--space-3);
+}
+
+.time-slot {
+  padding: var(--space-4);
+  border: 2px solid var(--gray-200);
+  border-radius: var(--radius-lg);
+  text-align: center;
+  cursor: pointer;
+  transition: all var(--transition-fast);
+  background: var(--white);
+  position: relative;
+}
+
+.time-slot:hover:not(.unavailable) {
+  border-color: var(--primary-color);
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-md);
+}
+
+.time-slot.selected {
+  border-color: var(--primary-color);
+  background: var(--primary-gradient);
+  color: var(--white);
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-lg);
+}
+
+.time-slot.unavailable {
+  background: var(--gray-100);
+  color: var(--gray-400);
+  cursor: not-allowed;
+  opacity: 0.6;
+}
+
+.slot-time {
+  display: block;
+  font-weight: 600;
+  font-size: var(--text-sm);
+  margin-bottom: var(--space-2);
+}
+
+.slot-status {
+  font-size: var(--text-xs);
+  color: var(--error);
+  font-weight: 500;
+}
+
+.slot-price {
+  font-size: var(--text-xs);
+  font-weight: 500;
+  color: var(--success);
+}
+
+.time-slot.selected .slot-price {
+  color: var(--white);
+}
+
+/* Booking Summary */
+.booking-summary {
+  background: var(--gray-50);
+  border-radius: var(--radius-lg);
+  padding: var(--space-6);
+  margin-bottom: var(--space-6);
+}
+
+.summary-header h3 {
+  font-size: var(--text-lg);
+  font-weight: 600;
+  color: var(--gray-800);
+  margin: 0 0 var(--space-4) 0;
+}
+
+.summary-details {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+.summary-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: var(--space-2) 0;
+}
+
+.summary-item.total {
+  border-top: 2px solid var(--gray-200);
+  padding-top: var(--space-4);
+  font-weight: 600;
+  font-size: var(--text-lg);
+}
+
+.summary-label {
+  color: var(--gray-600);
+  font-weight: 500;
+}
+
+.summary-value {
+  color: var(--gray-800);
+  font-weight: 600;
+}
+
+.summary-item.total .summary-value {
+  color: var(--primary-color);
+  font-size: var(--text-xl);
+}
+
+/* Action Buttons */
+.booking-actions {
+  display: flex;
+  gap: var(--space-4);
+  justify-content: space-between;
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  padding: var(--space-4) var(--space-6);
+  font-size: var(--text-base);
+  font-weight: 500;
+  border: none;
+  border-radius: var(--radius-lg);
+  cursor: pointer;
+  transition: all var(--transition-fast);
+  text-decoration: none;
+  min-height: 48px;
+}
+
+.btn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.btn-primary {
+  background: var(--primary-gradient);
+  color: var(--white);
+  box-shadow: var(--shadow-md);
+}
+
+.btn-primary:hover:not(:disabled) {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-lg);
+}
+
+.btn-outline {
+  background: transparent;
+  color: var(--primary-color);
+  border: 2px solid var(--primary-color);
+}
+
+.btn-outline:hover:not(:disabled) {
+  background: var(--primary-color);
+  color: var(--white);
+}
+
+/* No Court Selected State */
+.no-court-selected {
+  min-height: 100vh;
+  background: var(--light-gray);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: var(--space-8);
+}
+
+.empty-state {
+  text-align: center;
+  padding: var(--space-16) var(--space-8);
+  background: var(--white);
+  border-radius: var(--radius-xl);
+  box-shadow: var(--shadow-lg);
+  max-width: 500px;
+}
+
+.empty-state-icon {
+  font-size: var(--text-6xl);
+  margin-bottom: var(--space-6);
+  opacity: 0.5;
+}
+
+.empty-state h3 {
+  font-size: var(--text-2xl);
+  font-weight: 600;
+  color: var(--gray-800);
+  margin-bottom: var(--space-4);
+}
+
+.empty-state p {
+  color: var(--gray-600);
+  margin-bottom: var(--space-8);
+  font-size: var(--text-lg);
+}
+
+/* Responsive Design */
+@media (max-width: 1024px) {
+  .booking-container {
+    grid-template-columns: 1fr;
+    gap: var(--space-6);
+  }
+  
+  .court-features {
+    grid-template-columns: 1fr;
+  }
+  
+  .time-slots {
+    grid-template-columns: repeat(auto-fit, minmax(100px, 1fr));
+  }
+}
+
+@media (max-width: 768px) {
+  .booking-page {
+    padding: var(--space-4) 0;
+  }
+  
+  .booking-container {
+    padding: 0 var(--space-4);
+  }
+  
+  .court-image-container {
+    height: 200px;
+  }
+  
+  .court-name {
+    font-size: var(--text-2xl);
+  }
+  
+  .court-details {
+    padding: var(--space-4);
+  }
+  
+  .card-header,
+  .card-body {
+    padding: var(--space-4);
+  }
+  
+  .time-slots {
+    grid-template-columns: repeat(auto-fit, minmax(90px, 1fr));
+    gap: var(--space-2);
+  }
+  
+  .time-slot {
+    padding: var(--space-3);
+  }
+  
+  .slot-time {
+    font-size: var(--text-xs);
+  }
+  
+  .booking-actions {
+    flex-direction: column;
+  }
+  
+  .btn {
+    width: 100%;
+    justify-content: center;
+  }
+}
+
+@media (max-width: 480px) {
+  .court-image-container {
+    height: 150px;
+  }
+  
+  .court-name {
+    font-size: var(--text-xl);
+  }
+  
+  .price {
+    font-size: var(--text-3xl);
+  }
+  
+  .time-slots {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  
+  .empty-state {
+    padding: var(--space-12) var(--space-4);
+  }
+  
+  .empty-state-icon {
+    font-size: var(--text-4xl);
+  }
+  
+  .empty-state h3 {
+    font-size: var(--text-xl);
+  }
+}
+
+/* Animation Enhancements */
+.court-info-card,
+.booking-form-card {
+  animation: fadeIn 0.6s ease-out;
+}
+
+.time-slot {
+  animation: slideInUp 0.4s ease-out both;
+}
+
+.time-slot:nth-child(1) { animation-delay: 0.1s; }
+.time-slot:nth-child(2) { animation-delay: 0.2s; }
+.time-slot:nth-child(3) { animation-delay: 0.3s; }
+.time-slot:nth-child(4) { animation-delay: 0.4s; }
+.time-slot:nth-child(5) { animation-delay: 0.5s; }
+.time-slot:nth-child(6) { animation-delay: 0.6s; }
+
+@keyframes slideInUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Focus States for Accessibility */
+.date-input:focus-visible,
+.time-slot:focus-visible,
+.btn:focus-visible {
+  outline: 2px solid var(--primary-color);
+  outline-offset: 2px;
+}
+
+/* High Contrast Mode */
+@media (prefers-contrast: high) {
+  .date-input,
+  .time-slot {
+    border-color: var(--gray-800);
+  }
+  
+  .date-input:focus,
+  .time-slot.selected {
+    border-color: var(--gray-900);
+  }
+}
+
+/* Reduced Motion */
+@media (prefers-reduced-motion: reduce) {
+  .court-img,
+  .time-slot,
+  .btn,
+  .court-info-card,
+  .booking-form-card {
+    transition: none;
+  }
+  
+  .time-slot {
+    animation: none;
+  }
+}

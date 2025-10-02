@@ -1,0 +1,219 @@
+
+<div class="booking-container">
+  <div class="booking-card">
+    <h2 class="title">Booking Management</h2>
+
+    <!-- Error Message -->
+    <div *ngIf="error" class="error-message">
+      {{ error }}
+      <button class="btn-close" (click)="error = null">&times;</button>
+    </div>
+
+    <!-- Loading State -->
+    <div *ngIf="loading && bookings.length === 0" class="loading-state">
+      <div class="spinner-large"></div>
+      <p>Loading bookings...</p>
+    </div>
+
+    <!-- Empty State -->
+    <div *ngIf="!loading && bookings.length === 0" class="empty-state">
+      <p>No bookings found. Create your first booking below!</p>
+    </div>
+
+    <!-- Booking List Table -->
+    <div *ngIf="bookings.length > 0" class="table-container">
+      <table class="booking-table">
+        <thead>
+          <tr>
+            <th>ID</th>
+            <th>Court</th>
+            <th>User</th>
+            <th>Date</th>
+            <th>Start Time</th>
+            <th>End Time</th>
+            <th>Actions</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let booking of bookings">
+            <td>{{ booking.id }}</td>
+            <td>{{ booking.court?.courtName || 'Unknown' }}</td>
+            <td>{{ booking.user?.username || 'Unknown' }}</td>
+            <td>{{ formatDateTime(booking.bookingDate) }}</td>
+            <td>{{ formatDateTime(booking.startTime) }}</td>
+            <td>{{ formatDateTime(booking.endTime) }}</td>
+            <td>
+              <button class="btn-action edit" (click)="editBooking(booking)" [disabled]="loading">
+                Edit
+              </button>
+              <button class="btn-action delete" (click)="deleteBooking(booking)" [disabled]="loading">
+                Delete
+              </button>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <!-- Button to add booking -->
+    <button class="btn-new" (click)="newBooking()">+ New Booking</button>
+
+    <!-- Create New Booking Form -->
+    <div *ngIf="createMode" class="edit-section">
+      <h3>Create New Booking</h3>
+      <form [formGroup]="bookingForm" (ngSubmit)="addBooking()">
+        <div class="form-group">
+          <label for="courtId">Court</label>
+          <select id="courtId" formControlName="courtId" class="form-select">
+            <option value="">Select a court</option>
+            <option *ngFor="let court of courts" [value]="court.id">
+              {{ court.courtName }} ({{ court.type }})
+            </option>
+          </select>
+          <div *ngIf="bookingForm.get('courtId')?.invalid && bookingForm.get('courtId')?.touched" class="error-text">
+            Please select a court.
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="userId">User</label>
+          <select id="userId" formControlName="userId" class="form-select">
+            <option value="">Select a user</option>
+            <option *ngFor="let user of users" [value]="user.id">
+              {{ user.username }} ({{ user.email }})
+            </option>
+          </select>
+          <div *ngIf="bookingForm.get('userId')?.invalid && bookingForm.get('userId')?.touched" class="error-text">
+            Please select a user.
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="bookingDate">Booking Date</label>
+          <input 
+            type="date" 
+            id="bookingDate" 
+            formControlName="bookingDate" 
+            [class.error]="bookingForm.get('bookingDate')?.invalid && bookingForm.get('bookingDate')?.touched"
+          />
+          <div *ngIf="bookingForm.get('bookingDate')?.invalid && bookingForm.get('bookingDate')?.touched" class="error-text">
+            Please select a booking date.
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="startTime">Start Time</label>
+          <input 
+            type="datetime-local" 
+            id="startTime" 
+            formControlName="startTime" 
+            [class.error]="bookingForm.get('startTime')?.invalid && bookingForm.get('startTime')?.touched"
+          />
+          <div *ngIf="bookingForm.get('startTime')?.invalid && bookingForm.get('startTime')?.touched" class="error-text">
+            Please select a start time.
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="endTime">End Time</label>
+          <input 
+            type="datetime-local" 
+            id="endTime" 
+            formControlName="endTime" 
+            [class.error]="bookingForm.get('endTime')?.invalid && bookingForm.get('endTime')?.touched"
+          />
+          <div *ngIf="bookingForm.get('endTime')?.invalid && bookingForm.get('endTime')?.touched" class="error-text">
+            Please select an end time.
+          </div>
+        </div>
+
+        <div class="form-actions">
+          <button type="submit" class="btn-submit" [disabled]="loading">
+            <span *ngIf="loading" class="spinner"></span>
+            Add Booking
+          </button>
+          <button type="button" class="btn-cancel" (click)="cancelAction()">Cancel</button>
+        </div>
+      </form>
+    </div>
+
+    <!-- Edit Booking Form -->
+    <div *ngIf="editMode" class="edit-section">
+      <h3>Edit Booking</h3>
+      <form [formGroup]="bookingForm" (ngSubmit)="updateBooking()">
+        <div class="form-group">
+          <label for="courtId">Court</label>
+          <select id="courtId" formControlName="courtId" class="form-select">
+            <option value="">Select a court</option>
+            <option *ngFor="let court of courts" [value]="court.id">
+              {{ court.courtName }} ({{ court.type }})
+            </option>
+          </select>
+          <div *ngIf="bookingForm.get('courtId')?.invalid && bookingForm.get('courtId')?.touched" class="error-text">
+            Please select a court.
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="userId">User</label>
+          <select id="userId" formControlName="userId" class="form-select">
+            <option value="">Select a user</option>
+            <option *ngFor="let user of users" [value]="user.id">
+              {{ user.username }} ({{ user.email }})
+            </option>
+          </select>
+          <div *ngIf="bookingForm.get('userId')?.invalid && bookingForm.get('userId')?.touched" class="error-text">
+            Please select a user.
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="bookingDate">Booking Date</label>
+          <input 
+            type="date" 
+            id="bookingDate" 
+            formControlName="bookingDate" 
+            [class.error]="bookingForm.get('bookingDate')?.invalid && bookingForm.get('bookingDate')?.touched"
+          />
+          <div *ngIf="bookingForm.get('bookingDate')?.invalid && bookingForm.get('bookingDate')?.touched" class="error-text">
+            Please select a booking date.
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="startTime">Start Time</label>
+          <input 
+            type="datetime-local" 
+            id="startTime" 
+            formControlName="startTime" 
+            [class.error]="bookingForm.get('startTime')?.invalid && bookingForm.get('startTime')?.touched"
+          />
+          <div *ngIf="bookingForm.get('startTime')?.invalid && bookingForm.get('startTime')?.touched" class="error-text">
+            Please select a start time.
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="endTime">End Time</label>
+          <input 
+            type="datetime-local" 
+            id="endTime" 
+            formControlName="endTime" 
+            [class.error]="bookingForm.get('endTime')?.invalid && bookingForm.get('endTime')?.touched"
+          />
+          <div *ngIf="bookingForm.get('endTime')?.invalid && bookingForm.get('endTime')?.touched" class="error-text">
+            Please select an end time.
+          </div>
+        </div>
+
+        <div class="form-actions">
+          <button type="submit" class="btn-submit" [disabled]="loading">
+            <span *ngIf="loading" class="spinner"></span>
+            Save Changes
+          </button>
+          <button type="button" class="btn-cancel" (click)="cancelAction()">Cancel</button>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,203 @@
+<div class="my-bookings-page">
+  <!-- Header -->
+  <div class="bookings-header">
+    <div class="header-content">
+      <h1 class="page-title">📅 My Bookings</h1>
+      <p class="page-subtitle">Manage your court reservations</p>
+    </div>
+    <div class="header-actions">
+      <button class="btn btn-primary" (click)="goToHome()">
+        <span>🏠</span>
+        Book More Courts
+      </button>
+    </div>
+  </div>
+
+  <!-- Statistics Cards -->
+  <div class="stats-container">
+    <div class="stat-card">
+      <div class="stat-icon">📋</div>
+      <div class="stat-content">
+        <span class="stat-number">{{ getTotalBookings() }}</span>
+        <span class="stat-label">Total Bookings</span>
+      </div>
+    </div>
+    
+    <div class="stat-card">
+      <div class="stat-icon">✅</div>
+      <div class="stat-content">
+        <span class="stat-number">{{ getConfirmedBookings() }}</span>
+        <span class="stat-label">Confirmed</span>
+      </div>
+    </div>
+    
+    <div class="stat-card">
+      <div class="stat-icon">🏆</div>
+      <div class="stat-content">
+        <span class="stat-number">{{ getCompletedBookings() }}</span>
+        <span class="stat-label">Completed</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Filter Tabs -->
+  <div class="filter-tabs">
+    <button 
+      class="filter-tab" 
+      [class.active]="selectedFilter === 'all'"
+      (click)="setFilter('all')"
+    >
+      All Bookings
+    </button>
+    <button 
+      class="filter-tab" 
+      [class.active]="selectedFilter === 'confirmed'"
+      (click)="setFilter('confirmed')"
+    >
+      Confirmed
+    </button>
+    <button 
+      class="filter-tab" 
+      [class.active]="selectedFilter === 'completed'"
+      (click)="setFilter('completed')"
+    >
+      Completed
+    </button>
+    <button 
+      class="filter-tab" 
+      [class.active]="selectedFilter === 'cancelled'"
+      (click)="setFilter('cancelled')"
+    >
+      Cancelled
+    </button>
+  </div>
+
+  <!-- Bookings List -->
+  <div class="bookings-container">
+    <!-- Bookings Grid -->
+    <div class="bookings-grid" *ngIf="filteredBookings.length > 0">
+      <div 
+        class="booking-card" 
+        *ngFor="let booking of filteredBookings; let i = index"
+        [class.cancelled]="booking.status === 'cancelled'"
+      >
+        <!-- Court Image -->
+        <div class="booking-image">
+          <img [src]="booking.court.image" [alt]="booking.court.name" />
+          <div class="booking-status">
+            <span 
+              class="status-badge" 
+              [style.background-color]="getStatusColor(booking.status)"
+            >
+              {{ getStatusIcon(booking.status) }} {{ booking.status | titlecase }}
+            </span>
+          </div>
+        </div>
+
+        <!-- Booking Details -->
+        <div class="booking-details">
+          <div class="booking-header">
+            <h3 class="court-name">{{ booking.court.name }}</h3>
+            <p class="court-type">{{ booking.court.type }}</p>
+          </div>
+
+          <div class="booking-info">
+            <div class="info-item">
+              <span class="info-icon">📅</span>
+              <div class="info-content">
+                <span class="info-label">Date</span>
+                <span class="info-value">{{ booking.formattedDate }}</span>
+              </div>
+            </div>
+
+            <div class="info-item">
+              <span class="info-icon">⏰</span>
+              <div class="info-content">
+                <span class="info-label">Time Slot</span>
+                <span class="info-value">{{ booking.timeSlot }}</span>
+              </div>
+            </div>
+
+            <div class="info-item">
+              <span class="info-icon">💰</span>
+              <div class="info-content">
+                <span class="info-label">Amount</span>
+                <span class="info-value">${{ booking.amount }}</span>
+              </div>
+            </div>
+
+            <div class="info-item">
+              <span class="info-icon">💳</span>
+              <div class="info-content">
+                <span class="info-label">Payment</span>
+                <span class="info-value">{{ booking.paymentMode }} • {{ booking.paymentTime }}</span>
+              </div>
+            </div>
+
+            <div class="info-item">
+              <span class="info-icon">🆔</span>
+              <div class="info-content">
+                <span class="info-label">Booking ID</span>
+                <span class="info-value">{{ booking.id }}</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Booking Actions -->
+        <div class="booking-actions">
+          <button 
+            class="btn btn-outline" 
+            (click)="viewBookingDetails(booking)"
+          >
+            <span>👁️</span>
+            View Details
+          </button>
+
+          <button 
+            class="btn btn-success" 
+            (click)="downloadReceipt(booking)"
+          >
+            <span>📄</span>
+            Download Receipt
+          </button>
+
+          <button 
+            class="btn btn-primary" 
+            *ngIf="booking.status === 'confirmed'"
+            (click)="rescheduleBooking(booking)"
+          >
+            <span>📅</span>
+            Reschedule
+          </button>
+
+          <button 
+            class="btn btn-danger" 
+            *ngIf="booking.status === 'confirmed'"
+            (click)="cancelBooking(booking)"
+          >
+            <span>❌</span>
+            Cancel
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Empty State -->
+    <div class="empty-state" *ngIf="filteredBookings.length === 0">
+      <div class="empty-icon">📅</div>
+      <h3>No Bookings Found</h3>
+      <p *ngIf="selectedFilter === 'all'">
+        You haven't made any court bookings yet. Start by exploring our available courts!
+      </p>
+      <p *ngIf="selectedFilter !== 'all'">
+        No {{ selectedFilter }} bookings found. Try selecting a different filter.
+      </p>
+      <button class="btn btn-primary" (click)="goToHome()">
+        <span>🏸</span>
+        Browse Courts
+      </button>
+    </div>
+  </div>
+</div>
+

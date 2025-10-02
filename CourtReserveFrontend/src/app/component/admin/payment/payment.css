@@ -1,0 +1,306 @@
+/* Modern Payment Records Styles */
+.payment-container {
+  display: flex;
+  justify-content: center;
+  margin: 2rem auto;
+  padding: 0 1rem;
+  max-width: 1200px;
+  min-height: 100vh;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  background-attachment: fixed;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+.payment-card {
+  background: rgba(255, 255, 255, 0.95);
+  backdrop-filter: blur(20px);
+  padding: 2.5rem;
+  border-radius: 24px;
+  width: 100%;
+  max-width: 900px;
+  box-shadow: 
+    0 20px 60px rgba(0, 0, 0, 0.1),
+    0 8px 25px rgba(0, 0, 0, 0.05),
+    inset 0 1px 0 rgba(255, 255, 255, 0.2);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  position: relative;
+  overflow: hidden;
+}
+
+.payment-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 4px;
+  background: linear-gradient(90deg, #667eea, #764ba2, #f093fb);
+  border-radius: 24px 24px 0 0;
+}
+
+.title {
+  color: #2d3748;
+  text-align: center;
+  margin-bottom: 2.5rem;
+  font-size: 2.5rem;
+  font-weight: 700;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  text-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+  position: relative;
+}
+
+.title::after {
+  content: '';
+  position: absolute;
+  bottom: -10px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 80px;
+  height: 3px;
+  background: linear-gradient(90deg, #667eea, #764ba2);
+  border-radius: 2px;
+}
+
+/* Enhanced Table Styling */
+.payment-table {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+  border-radius: 16px;
+  overflow: hidden;
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.1);
+  background: white;
+}
+
+.payment-table th {
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  color: white;
+  padding: 1.2rem 1rem;
+  text-align: center;
+  font-weight: 600;
+  font-size: 0.95rem;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  position: relative;
+}
+
+.payment-table th:first-child {
+  border-top-left-radius: 16px;
+}
+
+.payment-table th:last-child {
+  border-top-right-radius: 16px;
+}
+
+.payment-table td {
+  padding: 1.2rem 1rem;
+  text-align: center;
+  border-bottom: 1px solid #f1f5f9;
+  color: #4a5568;
+  font-weight: 500;
+  transition: all 0.3s ease;
+}
+
+.payment-table tbody tr {
+  transition: all 0.3s ease;
+}
+
+.payment-table tbody tr:hover {
+  background: linear-gradient(135deg, #f8fafc 0%, #e2e8f0 100%);
+  transform: scale(1.01);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+}
+
+.payment-table tbody tr:last-child td:first-child {
+  border-bottom-left-radius: 16px;
+}
+
+.payment-table tbody tr:last-child td:last-child {
+  border-bottom-right-radius: 16px;
+}
+
+.payment-table tbody tr:last-child td {
+  border-bottom: none;
+}
+
+/* Enhanced styling for specific columns */
+.payment-table td:nth-child(2) {
+  font-weight: 600;
+  color: #2d3748;
+  position: relative;
+}
+
+.payment-table td:nth-child(2)::before {
+  content: '💰';
+  margin-right: 0.5rem;
+  font-size: 0.9rem;
+}
+
+.payment-table td:nth-child(3) {
+  text-transform: capitalize;
+  font-weight: 500;
+}
+
+.payment-table td:nth-child(3)[data-method="credit card"]::before {
+  content: '💳';
+  margin-right: 0.5rem;
+}
+
+.payment-table td:nth-child(3)[data-method="debit card"]::before {
+  content: '💳';
+  margin-right: 0.5rem;
+}
+
+.payment-table td:nth-child(3)[data-method="paypal"]::before {
+  content: '🅿️';
+  margin-right: 0.5rem;
+}
+
+.payment-table td:nth-child(3)[data-method="cash"]::before {
+  content: '💵';
+  margin-right: 0.5rem;
+}
+
+.payment-table td:nth-child(3)[data-method="bank transfer"]::before {
+  content: '🏦';
+  margin-right: 0.5rem;
+}
+
+.payment-table td:nth-child(4) {
+  color: #718096;
+  font-size: 0.9rem;
+}
+
+.payment-table td:nth-child(4)::before {
+  content: '📅';
+  margin-right: 0.5rem;
+  font-size: 0.8rem;
+}
+
+/* Empty state styling */
+.payment-table tbody tr:only-child td {
+  text-align: center;
+  padding: 3rem;
+  color: #a0aec0;
+  font-style: italic;
+}
+
+.payment-table tbody tr:only-child td::before {
+  content: '💳';
+  display: block;
+  font-size: 2rem;
+  margin-bottom: 1rem;
+  opacity: 0.5;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+  .payment-container {
+    padding: 0 0.5rem;
+    margin: 1rem auto;
+  }
+  
+  .payment-card {
+    padding: 1.5rem;
+    border-radius: 16px;
+  }
+  
+  .title {
+    font-size: 2rem;
+  }
+  
+  .payment-table {
+    font-size: 0.9rem;
+  }
+  
+  .payment-table th,
+  .payment-table td {
+    padding: 0.8rem 0.5rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .payment-card {
+    padding: 1rem;
+  }
+  
+  .title {
+    font-size: 1.8rem;
+  }
+  
+  .payment-table {
+    font-size: 0.8rem;
+  }
+  
+  .payment-table th,
+  .payment-table td {
+    padding: 0.6rem 0.3rem;
+  }
+  
+  .payment-table td::before {
+    font-size: 0.7rem;
+  }
+}
+
+/* Animation for page load */
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.payment-card {
+  animation: fadeInUp 0.6s ease-out;
+}
+
+/* Staggered animation for table rows */
+.payment-table tbody tr {
+  animation: slideInLeft 0.4s ease-out;
+  animation-fill-mode: both;
+}
+
+.payment-table tbody tr:nth-child(1) { animation-delay: 0.1s; }
+.payment-table tbody tr:nth-child(2) { animation-delay: 0.2s; }
+.payment-table tbody tr:nth-child(3) { animation-delay: 0.3s; }
+.payment-table tbody tr:nth-child(4) { animation-delay: 0.4s; }
+.payment-table tbody tr:nth-child(5) { animation-delay: 0.5s; }
+
+@keyframes slideInLeft {
+  from {
+    opacity: 0;
+    transform: translateX(-30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+/* Enhanced hover effects for better interactivity */
+.payment-table tbody tr:hover td {
+  color: #2d3748;
+}
+
+.payment-table tbody tr:hover td:nth-child(2) {
+  color: #667eea;
+  font-weight: 700;
+}
+
+/* Subtle pulse animation for amount column */
+@keyframes pulse {
+  0% { transform: scale(1); }
+  50% { transform: scale(1.05); }
+  100% { transform: scale(1); }
+}
+
+.payment-table tbody tr:hover td:nth-child(2) {
+  animation: pulse 0.6s ease-in-out;
+}

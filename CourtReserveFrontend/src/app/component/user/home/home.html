@@ -1,0 +1,230 @@
+<!-- Hero Section -->
+<section class="hero-section">
+  <div class="hero-content">
+    <h1 class="hero-title">FIND COURTS & VENUES NEARBY</h1>
+    <p class="hero-subtitle">Seamlessly explore sports venues and book your favorite courts just like you!</p>
+    <div class="hero-tagline">
+      <span class="tagline-text">YOUR ONE STOP PLATFORM</span>
+    </div>
+    <div class="hero-actions">
+      <button class="btn btn-primary" (click)="scrollToCourts()">
+        Browse Courts
+      </button>
+      <button class="btn btn-outline" (click)="scrollToCourts()">
+        How It Works
+      </button>
+    </div>
+  </div>
+  <div class="hero-image">
+    <div class="sports-gallery">
+      <div class="sport-image-card">
+        <img src="https://images.unsplash.com/photo-1626224583764-f87db24ac4ea?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=500&q=80" alt="Badminton" />
+        <div class="sport-overlay">
+          <span class="sport-label">Badminton</span>
+        </div>
+      </div>
+      <div class="sport-image-card">
+        <img src="https://images.unsplash.com/photo-1622279457486-62dcc4a431d6?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=500&q=80" alt="Tennis" />
+        <div class="sport-overlay">
+          <span class="sport-label">Tennis</span>
+        </div>
+      </div>
+      <div class="sport-image-card">
+        <img src="https://images.unsplash.com/photo-1546519638-68e109498ffc?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=500&q=80" alt="Basketball" />
+        <div class="sport-overlay">
+          <span class="sport-label">Basketball</span>
+        </div>
+      </div>
+      <div class="sport-image-card">
+        <img src="https://images.unsplash.com/photo-1574629810360-7efbbe195018?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=500&q=80" alt="Football" />
+        <div class="sport-overlay">
+          <span class="sport-label">Football</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Popular Sports Section -->
+<section class="popular-sports-section">
+  <div class="container">
+    <div class="section-header">
+      <h2>Popular Sports</h2>
+    </div>
+    
+    <div class="sports-grid">
+      <div 
+        class="sport-item cricket-sport" 
+        [class.active]="selectedFilter === 'cricket'"
+        (click)="setFilter('cricket')"
+      >
+        <div class="sport-background"></div>
+        <div class="sport-content">
+          <div class="sport-icon-large" style="display: none;"></div>
+          <h3>Cricket</h3>
+        </div>
+      </div>
+      
+      <div 
+        class="sport-item table-tennis-sport" 
+        [class.active]="selectedFilter === 'table tennis'"
+        (click)="setFilter('table tennis')"
+      >
+        <div class="sport-background"></div>
+        <div class="sport-content">
+          <div class="sport-icon-large" style="display: none;"></div>
+          <h3>Table Tennis</h3>
+        </div>
+      </div>
+      
+      <div 
+        class="sport-item squash-sport" 
+        [class.active]="selectedFilter === 'squash'"
+        (click)="setFilter('squash')"
+      >
+        <div class="sport-background"></div>
+        <div class="sport-content">
+          <div class="sport-icon-large" style="display: none;"></div>
+          <h3>Squash</h3>
+        </div>
+      </div>
+      
+      <div 
+        class="sport-item snooker-sport" 
+        [class.active]="selectedFilter === 'snooker'"
+        (click)="setFilter('snooker')"
+      >
+        <div class="sport-background"></div>
+        <div class="sport-content">
+          <div class="sport-icon-large" style="display: none;"></div>
+          <h3>Snooker</h3>
+        </div>
+      </div>
+      
+      <div 
+        class="sport-item volleyball-sport" 
+        [class.active]="selectedFilter === 'volleyball'"
+        (click)="setFilter('volleyball')"
+      >
+        <div class="sport-background"></div>
+        <div class="sport-content">
+          <div class="sport-icon-large" style="display: none;"></div>
+          <h3>Volleyball</h3>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Courts Section -->
+<section id="courts-section" class="courts-section">
+  <div class="container">
+    <div class="section-header">
+      <h2>Available Courts</h2>
+    </div>
+    
+    <div class="courts-grid" *ngIf="filteredCourts.length > 0">
+      <div
+        class="court-card"
+        *ngFor="let court of filteredCourts; let i = index"
+        (click)="bookCourt(court)"
+      >
+        <div class="court-image">
+          <img [src]="court.image" alt="{{ court.name }}" />
+          <div class="court-overlay">
+            <span class="court-type">{{ court.type }}</span>
+          </div>
+        </div>
+        <div class="court-details">
+          <h3>{{ court.name }}</h3>
+          <div class="court-meta">
+            <span class="court-location">📍 Location</span>
+            <span class="court-price">${{ court.price || '25' }}/hr</span>
+          </div>
+        </div>
+      </div>
+    </div>
+    
+    <!-- Empty State -->
+    <div class="empty-state" *ngIf="filteredCourts.length === 0">
+      <h3>No courts found</h3>
+      <p>Try selecting a different sport</p>
+      <button class="btn btn-primary" (click)="setFilter('all')">View All Courts</button>
+    </div>
+  </div>
+</section>
+
+<!-- Features Section -->
+<section class="features-section">
+  <div class="container">
+    <div class="features-content">
+      <h2>Why Choose Court Reserve?</h2>
+      <div class="features-grid">
+        <div class="feature-item">
+          <h3>Instant Booking</h3>
+          <p>Book courts instantly with real-time availability</p>
+        </div>
+        <div class="feature-item">
+          <h3>Best Prices</h3>
+          <p>Competitive pricing with no hidden fees</p>
+        </div>
+        <div class="feature-item">
+          <h3>Secure Payments</h3>
+          <p>Safe and secure payment processing</p>
+        </div>
+        <div class="feature-item">
+          <h3>Quality Courts</h3>
+          <p>Premium facilities with modern equipment</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Footer Section -->
+<footer class="footer-section">
+  <div class="container">
+    <div class="footer-content">
+      <div class="footer-brand">
+        <h3>Court Reserve</h3>
+        <p>Your one-stop platform for sports court booking</p>
+      </div>
+      
+      <div class="footer-links">
+        <div class="footer-column">
+          <h4>Company</h4>
+          <ul>
+            <li><a href="#">About Us</a></li>
+            <li><a href="#">Contact</a></li>
+            <li><a href="#">Careers</a></li>
+            <li><a href="#">Partner With Us</a></li>
+          </ul>
+        </div>
+        
+        <div class="footer-column">
+          <h4>Support</h4>
+          <ul>
+            <li><a href="#">FAQ</a></li>
+            <li><a href="#">Help Center</a></li>
+            <li><a href="#">Privacy Policy</a></li>
+            <li><a href="#">Terms of Service</a></li>
+          </ul>
+        </div>
+        
+        <div class="footer-column">
+          <h4>Sports</h4>
+          <ul>
+            <li><a href="#">Badminton</a></li>
+            <li><a href="#">Tennis</a></li>
+            <li><a href="#">Basketball</a></li>
+            <li><a href="#">Football</a></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+    
+    <div class="footer-bottom">
+      <p>&copy; 2024 Court Reserve. All Rights Reserved.</p>
+    </div>
+  </div>
+</footer>

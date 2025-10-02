@@ -1,0 +1,145 @@
+<div class="profile-page">
+  <div class="profile-container">
+    <!-- Profile Header -->
+    <div class="profile-header">
+      <div class="profile-pic-container">
+        <div class="profile-pic-wrapper">
+          <img 
+            [src]="profilePic || defaultProfilePic" 
+            alt="Profile Picture" 
+            class="profile-pic"
+            (click)="triggerFileInput()" 
+          />
+          <div class="profile-pic-overlay">
+            <span class="upload-icon">📷</span>
+            <span class="upload-text">Change Photo</span>
+          </div>
+        </div>
+        <input type="file" accept="image/*" #fileInput hidden (change)="onFileSelected($event)" />
+      </div>
+      
+      <div class="profile-info">
+        <h1 class="profile-name">{{ user.username }}</h1>
+        <p class="profile-email">{{ user.email }}</p>
+        <div class="profile-stats">
+          <div class="stat-item">
+            <span class="stat-number">12</span>
+            <span class="stat-label">Bookings</span>
+          </div>
+          <div class="stat-item">
+            <span class="stat-number">4.8</span>
+            <span class="stat-label">Rating</span>
+          </div>
+          <div class="stat-item">
+            <span class="stat-number">24</span>
+            <span class="stat-label">Hours Played</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Profile Content -->
+    <div class="profile-content">
+      <!-- Display Mode -->
+      <div *ngIf="!editMode" class="profile-card card">
+        <div class="card-header">
+          <h2>Personal Information</h2>
+          <button class="btn btn-outline" (click)="enableEdit()">
+            <span>✏️</span>
+            Edit Profile
+          </button>
+        </div>
+        
+        <div class="card-body">
+          <div class="info-grid">
+            <div class="info-item">
+              <div class="info-label">
+                <span class="info-icon">👤</span>
+                <span>Username</span>
+              </div>
+              <div class="info-value">{{ user.username }}</div>
+            </div>
+            
+            <div class="info-item">
+              <div class="info-label">
+                <span class="info-icon">📧</span>
+                <span>Email</span>
+              </div>
+              <div class="info-value">{{ user.email }}</div>
+            </div>
+            
+            <div class="info-item">
+              <div class="info-label">
+                <span class="info-icon">📍</span>
+                <span>Address</span>
+              </div>
+              <div class="info-value">{{ user.address }}</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Edit Mode -->
+      <div *ngIf="editMode" class="profile-card card">
+        <div class="card-header">
+          <h2>Edit Profile</h2>
+        </div>
+        
+        <form [formGroup]="profileForm" (ngSubmit)="saveProfile()" class="edit-form">
+          <div class="form-group">
+            <label for="username">
+              <span class="label-icon">👤</span>
+              Username
+            </label>
+            <input 
+              type="text" 
+              id="username"
+              formControlName="username" 
+              class="form-input"
+              placeholder="Enter your username"
+            />
+          </div>
+
+          <div class="form-group">
+            <label for="email">
+              <span class="label-icon">📧</span>
+              Email
+            </label>
+            <input 
+              type="email" 
+              id="email"
+              formControlName="email" 
+              class="form-input"
+              placeholder="Enter your email"
+            />
+          </div>
+
+          <div class="form-group">
+            <label for="address">
+              <span class="label-icon">📍</span>
+              Address
+            </label>
+            <textarea 
+              id="address"
+              formControlName="address" 
+              class="form-textarea"
+              placeholder="Enter your address"
+              rows="3"
+            ></textarea>
+          </div>
+
+          <div class="form-actions">
+            <button type="submit" class="btn btn-primary" [disabled]="!profileForm.valid">
+              <span>💾</span>
+              Save Changes
+            </button>
+            <button type="button" class="btn btn-outline" (click)="cancelEdit()">
+              <span>❌</span>
+              Cancel
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+</div>

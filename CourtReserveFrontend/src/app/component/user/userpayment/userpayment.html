@@ -1,0 +1,211 @@
+<div class="payment-page">
+  <!-- Header -->
+  <div class="payment-header">
+    <div class="header-content">
+      <h1 class="payment-title">💳 Confirm Payment</h1>
+      <p class="payment-subtitle">Complete your court booking</p>
+    </div>
+    <div class="current-time">
+      <span class="time-icon">🕐</span>
+      <span class="time-text">{{ currentTime }}</span>
+    </div>
+  </div>
+
+  <div class="payment-container">
+    <!-- Booking Details Card -->
+    <div class="booking-details-card">
+      <div class="card-header">
+        <h2>📋 Booking Details</h2>
+        <div class="booking-id">ID: {{ bookingId }}</div>
+      </div>
+      
+      <div class="booking-content">
+        <div class="court-info">
+          <div class="court-image">
+            <img [src]="court?.image" [alt]="court?.name" />
+          </div>
+          <div class="court-details">
+            <h3 class="court-name">{{ court?.name }}</h3>
+            <p class="court-type">{{ court?.type }}</p>
+          </div>
+        </div>
+        
+        <div class="booking-info">
+          <div class="info-item">
+            <span class="info-icon">📅</span>
+            <div class="info-content">
+              <span class="info-label">Date</span>
+              <span class="info-value">{{ formattedDate }}</span>
+            </div>
+          </div>
+          
+          <div class="info-item">
+            <span class="info-icon">⏰</span>
+            <div class="info-content">
+              <span class="info-label">Time Slot</span>
+              <span class="info-value">{{ bookingTime }}</span>
+            </div>
+          </div>
+          
+          <div class="info-item">
+            <span class="info-icon">💰</span>
+            <div class="info-content">
+              <span class="info-label">Amount</span>
+              <span class="info-value">${{ amount }}</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Payment Method Selection -->
+    <div class="payment-method-card">
+      <div class="card-header">
+        <h2>💳 Payment Method</h2>
+      </div>
+      
+      <div class="payment-options">
+        <div class="payment-option" [class.selected]="paymentMode === 'UPI'" (click)="paymentMode = 'UPI'">
+          <div class="option-icon">📱</div>
+          <div class="option-content">
+            <span class="option-title">UPI Payment</span>
+            <span class="option-subtitle">Quick & Secure</span>
+          </div>
+          <div class="option-radio">
+            <input type="radio" [(ngModel)]="paymentMode" value="UPI" />
+          </div>
+        </div>
+        
+        <div class="payment-option" [class.selected]="paymentMode === 'Card'" (click)="paymentMode = 'Card'">
+          <div class="option-icon">💳</div>
+          <div class="option-content">
+            <span class="option-title">Debit/Credit Card</span>
+            <span class="option-subtitle">Secure Payment</span>
+          </div>
+          <div class="option-radio">
+            <input type="radio" [(ngModel)]="paymentMode" value="Card" />
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Payment Details Form -->
+    <div class="payment-form-card" *ngIf="paymentMode">
+      <div class="card-header">
+        <h2>🔐 Payment Details</h2>
+      </div>
+      
+      <!-- UPI Payment Form -->
+      <div *ngIf="paymentMode === 'UPI'" class="payment-form">
+        <div class="form-group">
+          <label for="upiId">UPI ID</label>
+          <div class="input-container">
+            <span class="input-icon">📱</span>
+            <input 
+              type="text" 
+              id="upiId"
+              [(ngModel)]="upiId" 
+              placeholder="example@upi" 
+              class="form-input"
+            />
+          </div>
+        </div>
+        
+        <div class="upi-info">
+          <p>💡 Enter your UPI ID to proceed with payment</p>
+        </div>
+      </div>
+
+      <!-- Card Payment Form -->
+      <div *ngIf="paymentMode === 'Card'" class="payment-form">
+        <div class="form-group">
+          <label for="cardNumber">Card Number</label>
+          <div class="input-container">
+            <span class="input-icon">💳</span>
+            <input 
+              type="text" 
+              id="cardNumber"
+              [(ngModel)]="cardNumber" 
+              maxlength="16" 
+              placeholder="1234 5678 9012 3456" 
+              class="form-input"
+            />
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label for="cardExpiry">Expiry Date</label>
+            <div class="input-container">
+              <span class="input-icon">📅</span>
+              <input 
+                type="month" 
+                id="cardExpiry"
+                [(ngModel)]="cardExpiry" 
+                class="form-input"
+              />
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="cardCvv">CVV</label>
+            <div class="input-container">
+              <span class="input-icon">🔒</span>
+              <input 
+                type="password" 
+                id="cardCvv"
+                [(ngModel)]="cardCvv" 
+                maxlength="3" 
+                placeholder="123" 
+                class="form-input"
+              />
+            </div>
+          </div>
+        </div>
+        
+        <div class="card-info">
+          <p>🔒 Your card details are encrypted and secure</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Payment Summary -->
+    <div class="payment-summary-card">
+      <div class="summary-header">
+        <h3>💰 Payment Summary</h3>
+      </div>
+      
+      <div class="summary-details">
+        <div class="summary-item">
+          <span class="summary-label">Court Booking</span>
+          <span class="summary-value">${{ amount }}</span>
+        </div>
+        <div class="summary-item">
+          <span class="summary-label">Processing Fee</span>
+          <span class="summary-value">$0.00</span>
+        </div>
+        <div class="summary-item total">
+          <span class="summary-label">Total Amount</span>
+          <span class="summary-value">${{ amount }}</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Action Buttons -->
+    <div class="payment-actions">
+      <button class="btn btn-outline" (click)="goBack()">
+        <span>←</span>
+        Back to Booking
+      </button>
+      
+      <button 
+        class="btn btn-primary" 
+        [disabled]="!canProceedPayment()"
+        (click)="proceedPayment()"
+      >
+        <span>💳</span>
+        Pay ${{ amount }}
+      </button>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,108 @@
+<!-- Global Navigation Bar -->
+<nav class="global-navbar" *ngIf="isLoggedIn">
+  <div class="navbar-container">
+    <!-- Brand -->
+    <div class="navbar-brand">
+      <a routerLink="/user/home" class="brand-link">
+        <span class="brand-icon">🏸</span>
+        <span class="brand-text">Court Reserve</span>
+      </a>
+    </div>
+
+    <!-- Desktop Navigation -->
+    <div class="navbar-nav" [class.mobile-open]="isMobileMenuOpen">
+      <!-- User Navigation -->
+      <div class="nav-section" *ngIf="!isAdmin">
+        <a routerLink="/user/home" routerLinkActive="active" class="nav-link">
+          <span class="nav-icon">🏠</span>
+          <span class="nav-text">Home</span>
+        </a>
+        <a routerLink="/user/home" (click)="scrollToCourts()" class="nav-link">
+          <span class="nav-icon">🏟️</span>
+          <span class="nav-text">Courts</span>
+        </a>
+        <a routerLink="/user/profile" routerLinkActive="active" class="nav-link">
+          <span class="nav-icon">👤</span>
+          <span class="nav-text">Profile</span>
+        </a>
+        <a routerLink="/user/mybookings" routerLinkActive="active" class="nav-link">
+          <span class="nav-icon">📅</span>
+          <span class="nav-text">My Bookings</span>
+        </a>
+      </div>
+
+      <!-- Admin Navigation -->
+      <div class="nav-section" *ngIf="isAdmin">
+        <a routerLink="/admin/dashboard" routerLinkActive="active" class="nav-link">
+          <span class="nav-icon">📊</span>
+          <span class="nav-text">Dashboard</span>
+        </a>
+        <a routerLink="/admin/user" routerLinkActive="active" class="nav-link">
+          <span class="nav-icon">👥</span>
+          <span class="nav-text">Users</span>
+        </a>
+        <a routerLink="/admin/court" routerLinkActive="active" class="nav-link">
+          <span class="nav-icon">🏀</span>
+          <span class="nav-text">Courts</span>
+        </a>
+        <a routerLink="/admin/booking" routerLinkActive="active" class="nav-link">
+          <span class="nav-icon">📅 </span>
+          <span class="nav-text">Bookings</span>
+        </a>
+        <a routerLink="/admin/payment" routerLinkActive="active" class="nav-link">
+          <span class="nav-icon">💳</span>
+          <span class="nav-text">Payments</span>
+        </a>
+      </div>
+
+      <!-- User Actions -->
+      <div class="nav-actions">
+        <div class="user-info" *ngIf="!isAdmin">
+          <span class="user-name">Welcome, User!</span>
+        </div>
+        
+        <div class="action-buttons">
+          <button class="btn btn-ghost" (click)="logout()">
+            <span class="btn-icon">🚪</span>
+            <span class="btn-text">Logout</span>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Mobile Menu Toggle -->
+    <button class="mobile-menu-toggle" (click)="toggleMobileMenu()" *ngIf="isLoggedIn">
+      <span class="hamburger" [class.active]="isMobileMenuOpen">
+        <span></span>
+        <span></span>
+        <span></span>
+      </span>
+    </button>
+  </div>
+
+  <!-- Mobile Menu Overlay -->
+  <div class="mobile-overlay" *ngIf="isMobileMenuOpen" (click)="toggleMobileMenu()"></div>
+</nav>
+
+<!-- Login/Register Navigation -->
+<nav class="auth-navbar" *ngIf="!isLoggedIn">
+  <div class="auth-nav-container">
+    <div class="auth-brand">
+      <a routerLink="/user/home" class="auth-brand-link">
+        <span class="brand-icon">🏸</span>
+        <span class="brand-text">Court Reserve</span>
+      </a>
+    </div>
+    
+    <div class="auth-actions">
+      <button class="btn btn-primary" (click)="goToUserLogin()" *ngIf="!currentRoute.includes('/user/userlogin')">
+        <span class="btn-icon">👤</span>
+        <span class="btn-text">User Login</span>
+      </button>
+      <button class="btn btn-outline" (click)="goToAdminLogin()" *ngIf="!currentRoute.includes('/admin/login')">
+        <span class="btn-icon">👨‍💼</span>
+        <span class="btn-text">Admin Login</span>
+      </button>
+    </div>
+  </div>
+</nav>

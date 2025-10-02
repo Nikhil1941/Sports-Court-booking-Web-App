@@ -1,0 +1,202 @@
+<div class="admin-dashboard">
+  <!-- Main Content -->
+  <main class="admin-main">
+    <!-- Header -->
+    <header class="admin-header">
+      <div class="header-left">
+        <h1 class="page-title">Dashboard</h1>
+        <p class="page-subtitle">Welcome back, Admin! Here's your system overview.</p>
+        <div class="admin-profile">
+        </div>
+      </div>
+    </header>
+
+    <!-- Stats Overview -->
+    <section class="stats-section">
+      <div class="stats-grid">
+        <div class="stat-card card">
+          <div class="stat-header">
+            <div class="stat-icon users">
+              <span>👥</span>
+            </div>
+            <div class="stat-trend">
+              <span class="trend-icon up">📈</span>
+              <span class="trend-text">+12%</span>
+            </div>
+          </div>
+          <div class="stat-content">
+            <h3 class="stat-title">Total Users</h3>
+            <p class="stat-value">{{ stats.users || '1,247' }}</p>
+            <p class="stat-description">Active registered users</p>
+          </div>
+        </div>
+
+        <div class="stat-card card">
+          <div class="stat-header">
+            <div class="stat-icon courts">
+              <span>🏟️</span>
+            </div>
+            <div class="stat-trend">
+              <span class="trend-icon up">📈</span>
+              <span class="trend-text">+5%</span>
+            </div>
+          </div>
+          <div class="stat-content">
+            <h3 class="stat-title">Available Courts</h3>
+            <p class="stat-value">{{ stats.courts || '24' }}</p>
+            <p class="stat-description">Active court facilities</p>
+          </div>
+        </div>
+
+        <div class="stat-card card">
+          <div class="stat-header">
+            <div class="stat-icon bookings">
+              <span>📅</span>
+            </div>
+            <div class="stat-trend">
+              <span class="trend-icon up">📈</span>
+              <span class="trend-text">+18%</span>
+            </div>
+          </div>
+          <div class="stat-content">
+            <h3 class="stat-title">Total Bookings</h3>
+            <p class="stat-value">{{ stats.bookings || '3,456' }}</p>
+            <p class="stat-description">Bookings this month</p>
+          </div>
+        </div>
+
+        <div class="stat-card card">
+          <div class="stat-header">
+            <div class="stat-icon revenue">
+              <span>💰</span>
+            </div>
+            <div class="stat-trend">
+              <span class="trend-icon up">📈</span>
+              <span class="trend-text">+25%</span>
+            </div>
+          </div>
+          <div class="stat-content">
+            <h3 class="stat-title">Revenue</h3>
+            <p class="stat-value">${{ stats.revenue || '45,678' }}</p>
+            <p class="stat-description">Total revenue this month</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Charts and Analytics -->
+    <section class="analytics-section">
+      <div class="analytics-grid">
+        <div class="chart-card card">
+          <div class="card-header">
+            <h3>Booking Trends</h3>
+            <div class="chart-controls">
+              <button class="btn btn-ghost active">7D</button>
+              <button class="btn btn-ghost">30D</button>
+              <button class="btn btn-ghost">90D</button>
+            </div>
+          </div>
+          <div class="card-body">
+            <div class="chart-placeholder">
+              <div class="chart-bars">
+                <div class="bar" style="height: 60%"></div>
+                <div class="bar" style="height: 80%"></div>
+                <div class="bar" style="height: 45%"></div>
+                <div class="bar" style="height: 90%"></div>
+                <div class="bar" style="height: 70%"></div>
+                <div class="bar" style="height: 95%"></div>
+                <div class="bar" style="height: 85%"></div>
+              </div>
+              <p class="chart-note">📊 Interactive chart would be displayed here</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="recent-activities card">
+          <div class="card-header">
+            <h3>Recent Activities</h3>
+            <a href="#" class="view-all-link">View All</a>
+          </div>
+          <div class="card-body">
+            <div class="activity-list">
+              <div class="activity-item">
+                <div class="activity-icon booking">
+                  <span>📅</span>
+                </div>
+                <div class="activity-content">
+                  <p class="activity-text">New booking created for Court 3</p>
+                  <p class="activity-time">2 minutes ago</p>
+                </div>
+              </div>
+              <div class="activity-item">
+                <div class="activity-icon payment">
+                  <span>💳</span>
+                </div>
+                <div class="activity-content">
+                  <p class="activity-text">Payment received from John Doe</p>
+                  <p class="activity-time">15 minutes ago</p>
+                </div>
+              </div>
+              <div class="activity-item">
+                <div class="activity-icon user">
+                  <span>👤</span>
+                </div>
+                <div class="activity-content">
+                  <p class="activity-text">New user registered</p>
+                  <p class="activity-time">1 hour ago</p>
+                </div>
+              </div>
+              <div class="activity-item">
+                <div class="activity-icon review">
+                  <span>⭐</span>
+                </div>
+                <div class="activity-content">
+                  <p class="activity-text">New review posted for Court 1</p>
+                  <p class="activity-time">2 hours ago</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Quick Actions -->
+    <section class="quick-actions-section">
+      <div class="section-header">
+        <h2>Quick Actions</h2>
+        <p>Frequently used administrative tasks</p>
+      </div>
+      <div class="actions-grid">
+        <button class="action-card card">
+          <div class="action-icon">
+            <span>👥</span>
+          </div>
+          <h3>Manage Users</h3>
+          <p>View and manage user accounts</p>
+        </button>
+        <button class="action-card card">
+          <div class="action-icon">
+            <span>🏟️</span>
+          </div>
+          <h3>Court Settings</h3>
+          <p>Configure court availability and pricing</p>
+        </button>
+        <button class="action-card card">
+          <div class="action-icon">
+            <span>📊</span>
+          </div>
+          <h3>Manage Bookings</h3>
+          <p>See detailed Bookings reports</p>
+        </button>
+        <button class="action-card card">
+          <div class="action-icon">
+            <span>⚙️</span>
+          </div>
+          <h3>Reviews</h3>
+          <p>See the detailed Reviews</p>
+        </button>
+      </div>
+    </section>
+  </main>
+</div>

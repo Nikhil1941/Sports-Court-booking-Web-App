@@ -1,0 +1,65 @@
+
+<div class="payment-container">
+  <div class="payment-card">
+    <h2 class="title">Payment Management</h2>
+
+    <!-- Error Message -->
+    <div *ngIf="error" class="error-message">
+      {{ error }}
+      <button class="btn-close" (click)="error = null">&times;</button>
+    </div>
+
+    <!-- Loading State -->
+    <div *ngIf="loading && payments.length === 0" class="loading-state">
+      <div class="spinner-large"></div>
+      <p>Loading payments...</p>
+    </div>
+
+    <!-- Empty State -->
+    <div *ngIf="!loading && payments.length === 0" class="empty-state">
+      <p>No payments found. Payments are automatically created when users make bookings.</p>
+    </div>
+
+    <!-- Payment List Table -->
+    <div *ngIf="payments.length > 0" class="table-container">
+      <table class="payment-table">
+        <thead>
+          <tr>
+            <th>ID</th>
+            <th>Transaction ID</th>
+            <th>Amount</th>
+            <th>Payment Mode</th>
+            <th>Status</th>
+            <th>Booking</th>
+            <th>Actions</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let payment of payments">
+            <td>{{ payment.id }}</td>
+            <td>{{ payment.transactionId }}</td>
+            <td>${{ payment.amount }}</td>
+            <td>{{ payment.paymentMode }}</td>
+            <td>
+              <span class="status-badge" [ngClass]="getStatusClass(payment.status)">
+                {{ payment.status }}
+              </span>
+            </td>
+            <td>{{ getBookingInfo(payment.booking?.id || 0) }}</td>
+            <td>
+              <button class="btn-action view" disabled title="View Only - Payments are read-only">
+                View Only
+              </button>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <!-- Info Message -->
+    <div class="info-message">
+      <span class="info-icon">ℹ️</span>
+      <span class="info-text">Payments are automatically created when users complete bookings. This is a read-only view.</span>
+    </div>
+  </div>
+</div>

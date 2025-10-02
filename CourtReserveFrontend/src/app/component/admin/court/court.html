@@ -1,0 +1,262 @@
+
+<div class="court-container">
+  <div class="court-card">
+    <h2 class="title">Court Management</h2>
+
+    <!-- Error Message -->
+    <div *ngIf="error" class="error-message">
+      {{ error }}
+      <button class="btn-close" (click)="error = null">&times;</button>
+    </div>
+
+    <!-- Loading State -->
+    <div *ngIf="loading && courts.length === 0" class="loading-state">
+      <div class="spinner-large"></div>
+      <p>Loading courts...</p>
+    </div>
+
+    <!-- Empty State -->
+    <div *ngIf="!loading && courts.length === 0" class="empty-state">
+      <p>No courts found. Add your first court below!</p>
+    </div>
+
+    <!-- Court List -->
+    <div *ngIf="courts.length > 0" class="courts-grid">
+      <div *ngFor="let court of courts" class="court-card-item">
+        <div class="court-image-container">
+          <div class="no-image-placeholder">
+            <span class="no-image-icon">🏟️</span>
+            <span class="no-image-text">{{ court.type }}</span>
+          </div>
+          <div class="court-status-badge" [ngClass]="court.available ? 'available' : 'unavailable'">
+            {{ court.available ? 'Available' : 'Unavailable' }}
+          </div>
+        </div>
+        
+        <div class="court-details">
+          <h3 class="court-name">{{ court.courtName }}</h3>
+          <div class="court-info">
+            <div class="info-item">
+              <span class="info-label">Type:</span>
+              <span class="info-value">{{ court.type }}</span>
+            </div>
+            <div class="info-item">
+              <span class="info-label">Location:</span>
+              <span class="info-value">{{ court.location }}</span>
+            </div>
+            <div class="info-item">
+              <span class="info-label">ID:</span>
+              <span class="info-value">#{{ court.id }}</span>
+            </div>
+          </div>
+          
+          <div class="court-actions">
+            <button class="btn-action edit" (click)="editCourt(court)" [disabled]="loading">
+              <span class="btn-icon">✏️</span>
+              Edit
+            </button>
+            <button class="btn-action delete" (click)="deleteCourt(court)" [disabled]="loading">
+              <span class="btn-icon">🗑️</span>
+              Delete
+            </button>
+            <button class="btn-action toggle" (click)="toggleAvailability(court)" [disabled]="loading">
+              <span class="btn-icon">{{ court.available ? '❌' : '✅' }}</span>
+              {{ court.available ? 'Disable' : 'Enable' }}
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Suggestions when unavailable -->
+    <div *ngIf="suggestions.length > 0" class="suggestions">
+      <h3>Alternate Suggestions</h3>
+      <ul>
+        <li *ngFor="let s of suggestions">{{ s }}</li>
+      </ul>
+    </div>
+
+    <!-- Button to add court -->
+    <button class="btn-new" (click)="newCourt()">+ Add Court</button>
+
+    <!-- Create Court Form -->
+    <div *ngIf="createMode" class="edit-section">
+      <h3>Add New Court</h3>
+      <form [formGroup]="courtForm" (ngSubmit)="addCourt()">
+        <div class="form-group">
+          <label for="courtName">Court Name</label>
+          <input 
+            type="text" 
+            id="courtName" 
+            formControlName="courtName" 
+            placeholder="Enter court name"
+            [class.error]="courtForm.get('courtName')?.invalid && courtForm.get('courtName')?.touched"
+          />
+          <div *ngIf="courtForm.get('courtName')?.invalid && courtForm.get('courtName')?.touched" class="error-text">
+            Court name is required and must be at least 3 characters long.
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="type">Court Type</label>
+          <input 
+            type="text" 
+            id="type" 
+            formControlName="type" 
+            placeholder="e.g., Tennis, Badminton, Football"
+            [class.error]="courtForm.get('type')?.invalid && courtForm.get('type')?.touched"
+          />
+          <div *ngIf="courtForm.get('type')?.invalid && courtForm.get('type')?.touched" class="error-text">
+            Court type is required and must be at least 3 characters long.
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="location">Location</label>
+          <input 
+            type="text" 
+            id="location" 
+            formControlName="location" 
+            placeholder="Enter court location"
+            [class.error]="courtForm.get('location')?.invalid && courtForm.get('location')?.touched"
+          />
+          <div *ngIf="courtForm.get('location')?.invalid && courtForm.get('location')?.touched" class="error-text">
+            Location is required and must be at least 3 characters long.
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="price">Price per Hour ($)</label>
+          <input 
+            type="number" 
+            id="price" 
+            formControlName="price" 
+            placeholder="Enter price per hour"
+            min="1"
+            [class.error]="courtForm.get('price')?.invalid && courtForm.get('price')?.touched"
+          />
+          <div *ngIf="courtForm.get('price')?.invalid && courtForm.get('price')?.touched" class="error-text">
+            Price is required and must be at least $1.
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="image">Image URL (Optional)</label>
+          <input 
+            type="url" 
+            id="image" 
+            formControlName="image" 
+            placeholder="Enter image URL or leave blank for default"
+          />
+          <small class="form-help">Leave blank to use default image based on court type</small>
+        </div>
+
+        <div class="form-group">
+          <label for="available">Availability</label>
+          <select id="available" formControlName="available" class="form-select">
+            <option [value]="true">Available</option>
+            <option [value]="false">Unavailable</option>
+          </select>
+        </div>
+
+        <div class="form-actions">
+          <button type="submit" class="btn-submit" [disabled]="loading">
+            <span *ngIf="loading" class="spinner"></span>
+            Add Court
+          </button>
+          <button type="button" class="btn-cancel" (click)="cancelAction()">Cancel</button>
+        </div>
+      </form>
+    </div>
+
+    <!-- Edit Court Form -->
+    <div *ngIf="editMode" class="edit-section">
+      <h3>Edit Court</h3>
+      <form [formGroup]="courtForm" (ngSubmit)="updateCourt()">
+        <div class="form-group">
+          <label for="courtName">Court Name</label>
+          <input 
+            type="text" 
+            id="courtName" 
+            formControlName="courtName" 
+            placeholder="Enter court name"
+            [class.error]="courtForm.get('courtName')?.invalid && courtForm.get('courtName')?.touched"
+          />
+          <div *ngIf="courtForm.get('courtName')?.invalid && courtForm.get('courtName')?.touched" class="error-text">
+            Court name is required and must be at least 3 characters long.
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="type">Court Type</label>
+          <input 
+            type="text" 
+            id="type" 
+            formControlName="type" 
+            placeholder="e.g., Tennis, Badminton, Football"
+            [class.error]="courtForm.get('type')?.invalid && courtForm.get('type')?.touched"
+          />
+          <div *ngIf="courtForm.get('type')?.invalid && courtForm.get('type')?.touched" class="error-text">
+            Court type is required and must be at least 3 characters long.
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="location">Location</label>
+          <input 
+            type="text" 
+            id="location" 
+            formControlName="location" 
+            placeholder="Enter court location"
+            [class.error]="courtForm.get('location')?.invalid && courtForm.get('location')?.touched"
+          />
+          <div *ngIf="courtForm.get('location')?.invalid && courtForm.get('location')?.touched" class="error-text">
+            Location is required and must be at least 3 characters long.
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="price">Price per Hour ($)</label>
+          <input 
+            type="number" 
+            id="price" 
+            formControlName="price" 
+            placeholder="Enter price per hour"
+            min="1"
+            [class.error]="courtForm.get('price')?.invalid && courtForm.get('price')?.touched"
+          />
+          <div *ngIf="courtForm.get('price')?.invalid && courtForm.get('price')?.touched" class="error-text">
+            Price is required and must be at least $1.
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="image">Image URL (Optional)</label>
+          <input 
+            type="url" 
+            id="image" 
+            formControlName="image" 
+            placeholder="Enter image URL or leave blank for default"
+          />
+          <small class="form-help">Leave blank to use default image based on court type</small>
+        </div>
+
+        <div class="form-group">
+          <label for="available">Availability</label>
+          <select id="available" formControlName="available" class="form-select">
+            <option [value]="true">Available</option>
+            <option [value]="false">Unavailable</option>
+          </select>
+        </div>
+
+        <div class="form-actions">
+          <button type="submit" class="btn-submit" [disabled]="loading">
+            <span *ngIf="loading" class="spinner"></span>
+            Save Changes
+          </button>
+          <button type="button" class="btn-cancel" (click)="cancelAction()">Cancel</button>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>
